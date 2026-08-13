@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hotel Cabañas Paraíso</title>
+
+<style>
+
+/* ============================= */
+/* ESTILOS GENERALES */
+/* ============================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+    overflow-x:hidden;
+}
+
+
+/* ============================= */
+/* MENU */
+/* ============================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:70px;
+    background:#0b8457;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    z-index:1000;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+
+nav h2{
+    color:#fff;
+    font-size:24px;
+    white-space:nowrap;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    align-items:center;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+    cursor:pointer;
+}
+
+nav ul li a:hover{
+    color:gold;
+}
+
+
+/* ============================= */
+/* SISTEMA DE PAGINAS */
+/* ============================= */
+
+.pagina{
+    display:none;
+    width:100%;
+}
+
+/* Solo se muestra la página seleccionada */
+.pagina.activa{
+    display:block;
+}
+
+/*
+   Espacio para que el título no quede
+   debajo del menú fijo.
+*/
+section.pagina{
+    padding-top:110px;
+}
+
+
+/* ============================= */
+/* INICIO */
+/* ============================= */
+
+#inicio{
+    padding-top:70px;
+}
+
+
+/* ============================= */
+/* PORTADA */
+/* ============================= */
+
+.banner{
+    height:calc(100vh - 70px);
+    min-height:600px;
+    background:url("https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1600&q=80") center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:30px;
+}
+
+.banner .contenido{
+    background:rgba(0,0,0,.55);
+    padding:40px;
+    border-radius:20px;
+    max-width:1000px;
+}
+
+.banner h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.banner p{
+    font-size:22px;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.boton{
+    display:inline-block;
+    background:#0b8457;
+    color:white;
+    padding:15px 35px;
+    border-radius:30px;
+    text-decoration:none;
+    font-size:20px;
+    transition:.3s;
+}
+
+.boton:hover{
+    background:#066942;
+}
+
+
+/* ============================= */
+/* SECCIONES */
+/* ============================= */
+
+section{
+    padding:70px 8%;
+}
+
+section h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+    color:#0b8457;
+    line-height:1.3;
+}
+
+
+/* ============================= */
+/* INFORMACION */
+/* ============================= */
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.caja{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    text-align:center;
+    transition:.3s;
+}
+
+.caja:hover{
+    transform:translateY(-10px);
+}
+
+.caja h1{
+    font-size:50px;
+}
+
+.caja h3{
+    margin:15px 0;
+    color:#0b8457;
+    font-size:22px;
+}
+
+.caja p{
+    line-height:1.6;
+}
+
+
+/* ============================= */
+/* TESTIMONIOS */
+/* ============================= */
+
+.testimonios{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.testimonio{
+    background:white;
+    width:320px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    line-height:1.6;
+}
+
+.testimonio h3{
+    margin-bottom:15px;
+    color:#0b8457;
+}
+
+
+/* ============================= */
+/* HABITACIONES */
+/* ============================= */
+
+.habitaciones{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.tarjeta{
+    background:white;
+    width:330px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    transition:.4s;
+}
+
+.tarjeta:hover{
+    transform:scale(1.04);
+}
+
+.tarjeta img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.tarjeta h3{
+    text-align:center;
+    margin:15px 0;
+    color:#0b8457;
+    font-size:21px;
+}
+
+.tarjeta p{
+    padding:15px;
+    line-height:28px;
+}
+
+.precio{
+    text-align:center;
+    font-size:28px;
+    color:red;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:block;
+    margin:20px auto;
+    width:80%;
+    text-align:center;
+    padding:12px;
+    background:#0b8457;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.btn:hover{
+    background:#066942;
+}
+
+
+/* ============================= */
+/* GALERIA */
+/* ============================= */
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.4s;
+    cursor:pointer;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+
+/* ============================= */
+/* SERVICIOS */
+/* ============================= */
+
+.servicios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.servicio{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.servicio:hover{
+    transform:translateY(-8px);
+}
+
+.servicio h1{
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.servicio h3{
+    color:#0b8457;
+    margin-bottom:10px;
+}
+
+.servicio p{
+    line-height:1.5;
+}
+
+
+/* ============================= */
+/* HORARIOS */
+/* ============================= */
+
+.horarios{
+    background:#f4f4f4;
+}
+
+/*
+   El título tiene espacio suficiente
+   para que NO quede escondido debajo
+   del menú.
+*/
+#horarios{
+    padding-top:110px;
+}
+
+#horarios h2{
+    display:block;
+    position:relative;
+    z-index:1;
+    padding:10px 0 20px;
+    margin-bottom:40px;
+}
+
+.contenedor-horarios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.horario{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    text-align:center;
+    transition:.3s;
+}
+
+.horario:hover{
+    transform:translateY(-8px);
+}
+
+.horario h3{
+    color:#0b8457;
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.horario p{
+    font-size:18px;
+    line-height:28px;
+}
+
+
+/* ============================= */
+/* UBICACION */
+/* ============================= */
+
+.ubicacion{
+    background:white;
+}
+
+.contenedor-ubicacion{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.info-ubicacion{
+    background:#f4f4f4;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.info-ubicacion h3{
+    color:#0b8457;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.info-ubicacion p{
+    font-size:18px;
+    line-height:30px;
+    margin-bottom:15px;
+}
+
+.mapa{
+    width:100%;
+    height:400px;
+    border:0;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.boton-mapa{
+    display:inline-block;
+    background:#0b8457;
+    color:white;
+    padding:14px 25px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:10px;
+    transition:.3s;
+}
+
+.boton-mapa:hover{
+    background:#066942;
+}
+/* ============================= */
+/* FORMULARIO */
+/* ============================= */
+
+form{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#0b8457;
+    color:white;
+    font-size:20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#066942;
+}
+
+#mensajeReserva{
+    display:none;
+    max-width:600px;
+    margin:25px auto 0;
+    padding:20px;
+    background:#d4edda;
+    color:#155724;
+    border-radius:10px;
+    text-align:center;
+}
+
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+footer{
+    background:#0b8457;
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+
+/* ============================= */
+/* WHATSAPP */
+/* ============================= */
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    font-size:35px;
+    width:65px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+    z-index:998;
+}
+
+.whatsapp:hover{
+    transform:scale(1.08);
+}
+
+
+/* ============================= */
+/* BOTON ARRIBA */
+/* ============================= */
+
+#btnArriba{
+    display:none;
+    position:fixed;
+    bottom:100px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    z-index:999;
+    font-size:25px;
+    padding:0;
+}
+
+
+/* ============================= */
+/* CELULARES */
+/* ============================= */
+
+@media(max-width:800px){
+
+    nav{
+        min-height:auto;
+        padding:12px 15px;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav h2{
+        font-size:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:8px;
+    }
+
+    nav ul li{
+        margin-left:5px;
+    }
+
+    nav ul li a{
+        font-size:14px;
+    }
+
+    /*
+       En celular el menú ocupa más espacio,
+       por eso aumentamos el espacio superior.
+    */
+    section.pagina{
+        padding-top:155px;
+    }
+
+    #horarios{
+        padding-top:155px;
+    }
+
+    #inicio{
+        padding-top:105px;
+    }
+
+    .banner{
+        height:auto;
+        min-height:650px;
+        padding:25px 15px;
+    }
+
+    .banner h1{
+        font-size:38px;
+    }
+
+    .banner p{
+        font-size:18px;
+    }
+
+    .banner .contenido{
+        padding:25px;
+    }
+
+    section{
+        padding-left:5%;
+        padding-right:5%;
+    }
+
+    section h2{
+        font-size:32px;
+    }
+
+    .contenedor-ubicacion{
+        grid-template-columns:1fr;
+    }
+
+    .mapa{
+        height:350px;
+    }
+
+    .tarjeta{
+        width:100%;
+        max-width:380px;
+    }
+
+    .galeria{
+        grid-template-columns:1fr;
+    }
+
+    .galeria img{
+        height:250px;
+    }
+
+    .servicios{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .contenedor-horarios{
+        grid-template-columns:1fr;
+    }
+
+    form{
+        padding:20px;
+    }
+
+}
+
+
+/* ============================= */
+/* CELULARES PEQUEÑOS */
+/* ============================= */
+
+@media(max-width:500px){
+
+    nav h2{
+        font-size:17px;
+    }
+
+    nav ul{
+        gap:6px;
+    }
+
+    nav ul li a{
+        font-size:12px;
+    }
+
+    section.pagina{
+        padding-top:165px;
+    }
+
+    #horarios{
+        padding-top:165px;
+    }
+
+    #inicio{
+        padding-top:105px;
+    }
+
+    .servicios{
+        grid-template-columns:1fr;
+    }
+
+    .banner h1{
+        font-size:30px;
+    }
+
+    .banner p{
+        font-size:16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ============================= -->
+<!-- MENU -->
+<!-- ============================= -->
+
+<nav>
+
+    <h2>🏡 Hotel Cabañas Paraíso</h2>
+
+    <ul>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('inicio'); return false;">
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('habitaciones'); return false;">
+                Habitaciones
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('galeria'); return false;">
+                Galería
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('servicios'); return false;">
+                Servicios
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('horarios'); return false;">
+                Horarios
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('ubicacion'); return false;">
+                Ubicación
+            </a>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="mostrarPagina('reservas'); return false;">
+                Reservar
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ============================= -->
+<!-- INICIO -->
+<!-- ============================= -->
+
+<div id="inicio" class="pagina activa">
+
+    <header class="banner">
+
+        <div class="contenido">
+
+            <h1>
+                🌲 Bienvenido a Hotel Cabañas Paraíso 🌲
+            </h1>
+
+            <p>
+                Relájate en un ambiente natural con habitaciones cómodas,
+                piscina, restaurante y el mejor servicio.
+            </p>
+
+            <a href="#"
+               class="boton"
+               onclick="mostrarPagina('reservas'); return false;">
+                Reservar Ahora
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- INFORMACION -->
+    <!-- ============================= -->
+
+    <section>
+
+        <h2>¿Por qué elegirnos?</h2>
+
+        <div class="info">
+
+
+            <div class="caja">
+
+                <h1>🌳</h1>
+
+                <h3>Naturaleza</h3>
+
+                <p>
+                    Hermosos jardines y senderos para disfrutar
+                    en familia.
+                </p>
+
+            </div>
+
+
+            <div class="caja">
+
+                <h1>🏊</h1>
+
+                <h3>Piscina</h3>
+
+                <p>
+                    Piscina para adultos y niños abierta todos los días.
+                </p>
+
+            </div>
+
+
+            <div class="caja">
+
+                <h1>🍽️</h1>
+
+                <h3>Restaurante</h3>
+
+                <p>
+                    Comida típica hondureña y platos internacionales.
+                </p>
+
+            </div>
+
+
+            <div class="caja">
+
+                <h1>🛜</h1>
+
+                <h3>WiFi Gratis</h3>
+
+                <p>
+                    Internet de alta velocidad en todas las instalaciones.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- TESTIMONIOS -->
+    <!-- ============================= -->
+
+    <section>
+
+        <h2>⭐ Lo que dicen nuestros clientes</h2>
+
+        <div class="testimonios">
+
+
+            <div class="testimonio">
+
+                <h3>⭐⭐⭐⭐⭐ María López</h3>
+
+                <p>
+                    "Un lugar muy tranquilo, las habitaciones estaban
+                    limpias y el personal fue muy amable. Volveremos pronto."
+                </p>
+
+            </div>
+
+
+            <div class="testimonio">
+
+                <h3>⭐⭐⭐⭐⭐ Carlos Hernández</h3>
+
+                <p>
+                    "Excelente atención, deliciosa comida y una piscina
+                    muy bonita. Ideal para descansar en familia."
+                </p>
+
+            </div>
+
+
+            <div class="testimonio">
+
+                <h3>⭐⭐⭐⭐⭐ Ana Martínez</h3>
+
+                <p>
+                    "Las cabañas son cómodas y el ambiente natural
+                    es espectacular. Muy recomendado."
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- PIE DE PAGINA SOLO EN INICIO -->
+    <!-- ============================= -->
+
+    <footer>
+
+        <div class="contenedor">
+
+            <h3>🏡 Hotel Cabañas Paraíso</h3>
+
+            <p>
+                Gracias por visitarnos.
+            </p>
+
+            <p>
+                📍 San Sebastian, Comayagua, Honduras
+            </p>
+
+            <p>
+                © 2026 Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+<!-- ============================= -->
+<!-- HABITACIONES -->
+<!-- ============================= -->
+
+<section id="habitaciones" class="pagina">
+
+    <h2>🛏️ Nuestras Habitaciones</h2>
+
+    <div class="habitaciones">
+
+
+        <!-- HABITACION ESTANDAR -->
+
+        <div class="tarjeta">
+
+            <img
+                src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80"
+                alt="Habitación Estándar">
+
+            <h3>🛏️ Habitación Estándar</h3>
+
+            <p>
+                ✔ 1 cama matrimonial<br>
+                ✔ Aire acondicionado<br>
+                ✔ TV por cable<br>
+                ✔ WiFi Gratis<br>
+                ✔ Agua caliente<br>
+                ✔ Baño privado<br>
+                ✔ Desayuno incluido
+            </p>
+
+            <div class="precio">
+                L 800 por noche
+            </div>
+
+            <a href="#"
+               class="btn"
+               onclick="mostrarPagina('reservas'); return false;">
+                Reservar
+            </a>
+
+        </div>
+
+
+        <!-- HABITACION FAMILIAR -->
+
+        <div class="tarjeta">
+
+            <img
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+                alt="Habitación Familiar">
+
+            <h3>👨‍👩‍👧 Habitación Familiar</h3>
+
+            <p>
+                ✔ 2 camas matrimoniales<br>
+                ✔ Aire acondicionado<br>
+                ✔ Smart TV<br>
+                ✔ WiFi Gratis<br>
+                ✔ Piscina<br>
+                ✔ Parqueo privado<br>
+                ✔ Desayuno incluido
+            </p>
+
+            <div class="precio">
+                L 1,200 por noche
+            </div>
+
+            <a href="#"
+               class="btn"
+               onclick="mostrarPagina('reservas'); return false;">
+                Reservar
+            </a>
+
+        </div>
+
+
+        <!-- SUITE PREMIUM -->
+
+        <div class="tarjeta">
+
+            <img
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+                alt="Suite Premium">
+
+            <h3>👑 Suite Premium</h3>
+
+            <p>
+                ✔ Jacuzzi privado<br>
+                ✔ Cama King Size<br>
+                ✔ Balcón con vista<br>
+                ✔ Smart TV 55"<br>
+                ✔ Minibar<br>
+                ✔ Aire acondicionado<br>
+                ✔ Desayuno y cena incluidos
+            </p>
+
+            <div class="precio">
+                L 1,800 por noche
+            </div>
+
+            <a href="#"
+               class="btn"
+               onclick="mostrarPagina('reservas'); return false;">
+                Reservar
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- GALERIA -->
+<!-- ============================= -->
+
+<section id="galeria" class="pagina">
+
+    <h2>📸 Galería</h2>
+
+    <div class="galeria">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+            alt="Piscina">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+            alt="Restaurante">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+            alt="WiFi Gratis">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80"
+            alt="Parqueo">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
+            alt="Fogatas">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=80"
+            alt="Área de fogatas">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80"
+            alt="Pesca">
+
+
+        <img
+            src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80"
+            alt="Cancha de fútbol">
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- SERVICIOS -->
+<!-- ============================= -->
+
+<section id="servicios" class="pagina">
+
+    <h2>⭐ Servicios Incluidos</h2>
+
+    <div class="servicios">
+
+
+        <div class="servicio">
+
+            <h1>🏊</h1>
+
+            <h3>Piscina</h3>
+
+            <p>
+                Disponible todos los días.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>🍽️</h1>
+
+            <h3>Restaurante</h3>
+
+            <p>
+                Desayuno, almuerzo y cena.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>📶</h1>
+
+            <h3>WiFi Gratis</h3>
+
+            <p>
+                Internet de alta velocidad.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>🚗</h1>
+
+            <h3>Parqueo</h3>
+
+            <p>
+                Estacionamiento gratuito.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>🔥</h1>
+
+            <h3>Fogatas</h3>
+
+            <p>
+                Área especial para compartir.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>🌳</h1>
+
+            <h3>Senderos</h3>
+
+            <p>
+                Caminatas rodeadas de naturaleza.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>🎣</h1>
+
+            <h3>Pesca</h3>
+
+            <p>
+                Zona recreativa para toda la familia.
+            </p>
+
+        </div>
+
+
+        <div class="servicio">
+
+            <h1>⚽</h1>
+
+            <h3>Cancha</h3>
+
+            <p>
+                Área deportiva para niños y adultos.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- HORARIOS -->
+<!-- ============================= -->
+
+<section id="horarios" class="horarios pagina">
+
+    <h2>🕐 Horarios de Atención</h2>
+
+    <div class="contenedor-horarios">
+
+
+        <div class="horario">
+
+            <h3>🛎️ Recepción</h3>
+
+            <p>
+                24 horas<br>
+                Todos los días
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🍽️ Restaurante</h3>
+
+            <p>
+                7:00 AM - 9:00 PM<br>
+                Todos los días
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🏊 Piscina</h3>
+
+            <p>
+                8:00 AM - 8:00 PM<br>
+                Todos los días
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🔥 Área de Fogatas</h3>
+
+            <p>
+                6:00 PM - 10:00 PM<br>
+                Todos los días
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🎣 Zona de Pesca</h3>
+
+            <p>
+                6:00 AM - 6:00 PM<br>
+                Todos los días
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🏡 Check-in</h3>
+
+            <p>
+                A partir de las 2:00 PM
+            </p>
+
+        </div>
+
+
+        <div class="horario">
+
+            <h3>🚪 Check-out</h3>
+
+            <p>
+                Hasta las 12:00 PM
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+<!-- ============================= -->
+<!-- UBICACION -->
+<!-- ============================= -->
+
+<section id="ubicacion" class="ubicacion pagina">
+
+    <h2>📍 ¿Dónde estamos?</h2>
+
+    <div class="contenedor-ubicacion">
+
+
+        <div class="info-ubicacion">
+
+            <h3>🏡 Hotel Cabañas Paraíso</h3>
+
+            <p>
+                📍 <strong>Ubicación:</strong><br>
+                San Sebastian, Honduras
+            </p>
+
+            <p>
+                Encuéntranos en San Sebastian, Honduras.
+                Consulta el mapa para ver nuestra ubicación.
+            </p>
+
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=San+Sebastian,+Honduras"
+                target="_blank"
+                class="boton-mapa">
+
+                📍 Abrir en Google Maps
+
+            </a>
+
+        </div>
+
+
+        <iframe
+            class="mapa"
+            src="https://www.google.com/maps?q=San+Sebastian,+Honduras&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- RESERVACIONES -->
+<!-- ============================= -->
+
+<section id="reservas" class="pagina">
+
+    <h2>🏡 Realizar Reserva</h2>
+
+    <form id="formularioReserva">
+
+
+        <label>
+            Nombre completo:
+        </label>
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Ingrese su nombre completo"
+            required>
+
+
+        <label>
+            Teléfono:
+        </label>
+
+        <input
+            type="tel"
+            id="telefono"
+            placeholder="Ingrese su número de teléfono"
+            required>
+
+
+        <label>
+            Correo electrónico:
+        </label>
+
+        <input
+            type="email"
+            id="correo"
+            placeholder="Ingrese su correo electrónico"
+            required>
+
+
+        <label>
+            Seleccione una habitación:
+        </label>
+
+        <select id="habitacion" required>
+
+            <option value="">
+                Seleccione una habitación
+            </option>
+
+            <option value="Habitación Estándar - L 800 por noche">
+                🛏️ Habitación Estándar - L 800 por noche
+            </option>
+
+            <option value="Habitación Familiar - L 1,200 por noche">
+                👨‍👩‍👧 Habitación Familiar - L 1,200 por noche
+            </option>
+
+            <option value="Suite Premium - L 1,800 por noche">
+                👑 Suite Premium - L 1,800 por noche
+            </option>
+
+        </select>
+
+
+        <label>
+            Fecha de entrada:
+        </label>
+
+        <input
+            type="date"
+            id="entrada"
+            required>
+
+
+        <label>
+            Fecha de salida:
+        </label>
+
+        <input
+            type="date"
+            id="salida"
+            required>
+
+
+        <label>
+            Número de personas:
+        </label>
+
+        <input
+            type="number"
+            id="personas"
+            min="1"
+            max="20"
+            placeholder="Ingrese cantidad de personas"
+            required>
+
+
+        <label>
+            Comentarios:
+        </label>
+
+        <textarea
+            id="comentarios"
+            placeholder="Escriba alguna solicitud especial..."></textarea>
+
+
+        <button type="submit">
+            ✅ Confirmar Reserva
+        </button>
+
+
+    </form>
+
+
+    <div id="mensajeReserva">
+
+        <h3>✅ ¡Reserva realizada correctamente!</h3>
+
+        <p id="datosReserva"></p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================= -->
+<!-- BOTON WHATSAPP -->
+<!-- ============================= -->
+
+<a
+    href="https://wa.me/50400000000"
+    target="_blank"
+    class="whatsapp">
+
+    💬
+
+</a>
+
+
+
+<!-- ============================= -->
+<!-- BOTON PARA VOLVER ARRIBA -->
+<!-- ============================= -->
+
+<button
+    id="btnArriba"
+    onclick="irArriba()">
+
+    ⬆
+
+</button>
+
+
+
+<script>
+
+
+/* ================================= */
+/* MOSTRAR UNA SOLA PAGINA */
+/* ================================= */
+
+function mostrarPagina(pagina) {
+
+    /*
+       Buscar todas las páginas que tienen
+       la clase .pagina.
+    */
+    const paginas = document.querySelectorAll(".pagina");
+
+
+    /*
+       Ocultar absolutamente todas.
+    */
+    paginas.forEach(function(elemento) {
+
+        elemento.classList.remove("activa");
+
+    });
+
+
+    /*
+       Buscar la página que seleccionó
+       el usuario.
+    */
+    const paginaSeleccionada =
+        document.getElementById(pagina);
+
+
+    /*
+       Mostrar únicamente esa página.
+    */
+    if (paginaSeleccionada) {
+
+        paginaSeleccionada.classList.add("activa");
+
+    }
+
+
+    /*
+       Subir al principio de la página.
+    */
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+
+/* ================================= */
+/* BOTONES DE RESERVAR */
+/* ================================= */
+
+document.querySelectorAll(".btn, .boton").forEach(function(boton) {
+
+    boton.addEventListener("click", function(event) {
+
+        /*
+           Solo actuar si el botón corresponde
+           a una reserva.
+        */
+        if(
+            boton.classList.contains("btn") ||
+            boton.textContent.includes("Reservar Ahora")
+        ){
+
+            event.preventDefault();
+
+            mostrarPagina("reservas");
+
+        }
+
+    });
+
+});
+
+
+
+/* ================================= */
+/* BOTON VOLVER ARRIBA */
+/* ================================= */
+
+function irArriba() {
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+}
+
+
+
+/* ================================= */
+/* MOSTRAR / OCULTAR BOTON ARRIBA */
+/* ================================= */
+
+window.addEventListener("scroll", function() {
+
+    const boton =
+        document.getElementById("btnArriba");
+
+
+    if(window.scrollY > 300){
+
+        boton.style.display = "block";
+
+    }
+    else{
+
+        boton.style.display = "none";
+
+    }
+
+});
+
+
+
+/* ================================= */
+/* FORMULARIO DE RESERVA */
+/* ================================= */
+
+const formulario =
+    document.getElementById("formularioReserva");
+
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    /*
+       Obtener los datos del formulario.
+    */
+
+    const nombre =
+        document.getElementById("nombre").value;
+
+    const telefono =
+        document.getElementById("telefono").value;
+
+    const correo =
+        document.getElementById("correo").value;
+
+    const habitacion =
+        document.getElementById("habitacion").value;
+
+    const entrada =
+        document.getElementById("entrada").value;
+
+    const salida =
+        document.getElementById("salida").value;
+
+    const personas =
+        document.getElementById("personas").value;
+
+    const comentarios =
+        document.getElementById("comentarios").value;
+
+
+
+    /*
+       Obtener los elementos donde
+       mostraremos la confirmación.
+    */
+
+    const mensaje =
+        document.getElementById("mensajeReserva");
+
+    const datos =
+        document.getElementById("datosReserva");
+
+
+
+    /*
+       Mostrar los datos de la reserva.
+    */
+
+    datos.innerHTML =
+
+        "<strong>Nombre:</strong> " +
+        nombre +
+        "<br><br>" +
+
+        "<strong>Teléfono:</strong> " +
+        telefono +
+        "<br><br>" +
+
+        "<strong>Correo:</strong> " +
+        correo +
+        "<br><br>" +
+
+        "<strong>Habitación:</strong> " +
+        habitacion +
+        "<br><br>" +
+
+        "<strong>Entrada:</strong> " +
+        entrada +
+        "<br><br>" +
+
+        "<strong>Salida:</strong> " +
+        salida +
+        "<br><br>" +
+
+        "<strong>Personas:</strong> " +
+        personas +
+        "<br><br>" +
+
+        "<strong>Comentarios:</strong> " +
+        (comentarios || "Ninguno");
+
+
+
+    /*
+       Mostrar mensaje.
+    */
+
+    mensaje.style.display = "block";
+
+
+
+    /*
+       Limpiar formulario.
+    */
+
+    formulario.reset();
+
+
+
+    /*
+       Mantener visible la confirmación.
+    */
+
+    setTimeout(function(){
+
+        mensaje.scrollIntoView({
+
+            behavior:"smooth",
+
+            block:"start"
+
+        });
+
+    },100);
+
+});
+
+
+
+/* ================================= */
+/* MOSTRAR INICIO AL CARGAR */
+/* ================================= */
+
+window.addEventListener("load", function() {
+
+    mostrarPagina("inicio");
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
